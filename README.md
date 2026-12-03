@@ -1,8 +1,8 @@
 # MNXArchiver RAR extension
 
 `ext.format.rar.mnxp` adds RAR browsing, extraction, and preview reads to
-[MNXArchiver](https://github.com/Mashrien/MNXArchiver). Version 1.0.0 implements
-native plugin ABI 1 and accepts host versions 2.0.0 through 2.1.x.
+[MNXArchiver](https://github.com/Mashrien/MNXArchiver). Version 2.0.0 implements
+native plugin ABI 1 and accepts host versions 2.0.0 through 3.0.999.
 
 The extension reads RAR 1.5 through 4 and RAR5 archives, including solid archives
 and multipart sets. Open the first `.rar` or `.part01.rar` volume and keep all
@@ -10,6 +10,11 @@ volumes together. Passwords require support in the host. Creating or modifying
 RAR archives is unsupported.
 
 ## Install
+
+Version 2.0.0 requires an **x86-64-v3 CPU and OS support for AVX2** with
+its default Linux x64 and Windows x64 NativeAOT builds. AVX-512 is not enabled
+or required by this target. Use **MNXArchiver 3.0** to load plugin 2.0 releases;
+earlier stock hosts only accept plugin 1.0 releases. Native ABI 1 is unchanged.
 
 Download the library for your operating system from this repository's Releases.
 Copy `ext.format.rar.mnxp` into the folder shown by MNXArchiver under
@@ -21,6 +26,11 @@ The optional Windows executable/library experiment lives separately in
 [ext.format.rar-exlib](https://github.com/Mashrien/ext.format.rar-exlib).
 
 ## Build
+
+The `x86-64-v3` target applies only to `linux-x64` and `win-x64` NativeAOT
+builds and respects an explicit `IlcInstructionSet` override. For a baseline
+x64 build use `dotnet publish -c Release -r linux-x64 -p:IlcInstructionSet=x86-64`
+(or `win-x64` on Windows). Other architectures retain their compiler defaults.
 
 Install the .NET 10 SDK. Linux NativeAOT also requires Clang and the system linker
 and development libraries; Windows requires Visual Studio C++ build tools and a

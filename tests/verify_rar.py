@@ -19,8 +19,8 @@ plugin.mnx_plugin_release.restype = None
 plugin.mnx_plugin_abi_version.restype = ctypes.c_uint
 
 def request(operation, *, preview=None, cancelled=False, **fields):
-    value = {'operation': operation, 'hostVersion': '2.1.1',
-             'minPluginVersion': '1.0.0', 'maxPluginVersion': '1.0.999', **fields}
+    value = {'operation': operation, 'hostVersion': '3.0.0',
+             'minPluginVersion': '1.0.0', 'maxPluginVersion': '2.0.999', **fields}
     data = json.dumps(value).encode()
     result = byte_pointer()
     length = ctypes.c_int()
@@ -70,10 +70,12 @@ def verify(name, directory):
 assert plugin.mnx_plugin_abi_version() == 1
 descriptor = request('describe')['format']
 assert descriptor['id'] == 'rarlab.rar'
+assert descriptor['version'] == '2.0.0'
+assert descriptor['minHostVersion'] == '2.0.0' and descriptor['maxHostVersion'] == '3.0.999'
 assert '526172211A0700' in [x['magicHex'] for x in descriptor['versions']]
 assert all(x['actions'] == 33 for x in descriptor['versions']), descriptor
 assert request('negotiate', hostVersion='1.0.0').get('error')
-assert request('negotiate', minPluginVersion='1.1.0').get('error')
+assert request('negotiate', minPluginVersion='2.1.0').get('error')
 with tempfile.TemporaryDirectory(prefix='mnx-rar-abi-') as scratch:
     work = Path(scratch)
     for number, name in enumerate(('Rar15.rar', 'Rar2.rar', 'Rar4.rar', 'Rar.solid.rar',
