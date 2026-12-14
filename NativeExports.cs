@@ -5,9 +5,9 @@ using System.Text.Json;
 namespace Mash.GUI.MNXArchiver.Plugins.Rar;
 
 internal static unsafe class NativeExports {
-    private const string ModuleVersion = "2.0.0";
-    private const string MinimumHost = "2.0.0";
-    private const string MaximumHost = "3.0.999";
+    private static readonly string ModuleVersion = MnxPluginRelease.Version;
+    private const string MinimumHost = "3.1.0";
+    private const string MaximumHost = "3.1.999.65535";
     private const PluginActions SupportedActions = PluginActions.Extract | PluginActions.ReadEntry;
 
     private static readonly PluginFormat _format = new PluginFormat(

@@ -90,3 +90,7 @@ Plugin code is licensed under [GPL-3.0-only](LICENSE). The bundled
 is MIT licensed; preserve [its license notice](SharpCompress-LICENSE.txt) when
 redistributing the compiled plugin. SharpCompress's source is available from
 [its upstream repository](https://github.com/adamhathcock/sharpcompress).
+
+## Host compatibility and build numbering
+
+This revision targets MNXArchiver **3.1** and `mnx` **1.4** (host contract 3.1). `mnxi` does not load archive modules. Release 2.1.0 uses an automatically incremented fourth version component from `BuildNumber.txt`; the native descriptor reports that exact assembly version. A normal project build or publish reserves a new counter. Set `PluginBuildNumber` explicitly only when reproducing an already reserved release across platforms.
